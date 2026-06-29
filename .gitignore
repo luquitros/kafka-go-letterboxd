@@ -1,0 +1,15 @@
+# Go
+/bin/
+*.exe
+*.test
+*.out
+
+# Artefatos gerados pela pipeline
+/data/stats.json
+
+# Exports reais do Letterboxd (mantém só os samples versionados)
+/data/diary.csv
+/data/reviews.csv
+
+# Ambiente
+.env
