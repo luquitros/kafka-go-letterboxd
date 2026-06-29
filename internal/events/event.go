@@ -37,8 +37,14 @@ type FilmEvent struct {
 	URI string `json:"uri"`
 	// Rating é a nota de 0.5 a 5.0 (apenas para Type == TypeRated).
 	Rating float64 `json:"rating,omitempty"`
-	// ActedAt é a data em que a ação ocorreu no Letterboxd (do CSV).
+	// ActedAt é a data em que a ação ocorreu no Letterboxd (watchedDate / Date do CSV).
 	ActedAt string `json:"acted_at,omitempty"`
+	// TMDBID é o id do filme no TMDB (vem do RSS; útil pra enriquecer downstream).
+	TMDBID int `json:"tmdb_id,omitempty"`
+	// Rewatch indica se foi um rewatch.
+	Rewatch bool `json:"rewatch,omitempty"`
+	// Liked indica se o usuário curtiu o filme (coração no Letterboxd).
+	Liked bool `json:"liked,omitempty"`
 	// EmittedAt é o instante em que o producer publicou o evento.
 	EmittedAt time.Time `json:"emitted_at"`
 }
